@@ -1,0 +1,59 @@
+{
+ "version": "forecast_v1",
+ "created": "2026-10-30T05:03:13",
+ "history_ends": "2016-05-22",
+ "forecast_start": "2016-05-23",
+ "forecast_end": "2016-06-19",
+ "horizon_days": 28,
+ "items": 500,
+ "model": "LightGBM (Tweedie), trained on all data before the cutoff",
+ "model_settings": {
+  "num_leaves": 31,
+  "learning_rate": 0.05,
+  "n_estimators": 300,
+  "min_child_samples": 200
+ },
+ "features": [
+  "h",
+  "dom",
+  "is_event",
+  "snap",
+  "price",
+  "price_ratio",
+  "mean_7",
+  "mean_14",
+  "mean_28",
+  "mean_56",
+  "mean_91",
+  "mean_182",
+  "mean_364",
+  "zero_share_28",
+  "days_since_sale",
+  "lw",
+  "lw4",
+  "dow",
+  "month",
+  "event_type",
+  "store",
+  "dept",
+  "cat",
+  "state"
+ ],
+ "uncertainty_method": "errors of 7-day-style totals from the 3 newest forecast windows, grouped by forecast size (5 groups)",
+ "calibration_windows": 3,
+ "lead_times_supported": [
+  1,
+  14
+ ],
+ "replication_check_mean_abs_diff": 0.0,
+ "forecast_sha256": "4380864615ffd95c6c9c685d641acdaba4f45e39ccf9ba3679f7c8de862b0f64",
+ "inventory": "simulated, fixed seed 42",
+ "weather": "not used (no measurable benefit in testing)",
+ "backtest_supported_share": 1.0,
+ "source_notebooks": [
+  "1 cleaning",
+  "2 features and models",
+  "9 forward forecast and engine inputs"
+ ],
+ "daily_range": "errors of single days from the 3 newest windows (all positions), grouped by forecast size; 80% range from the 10% to the 90% point"
+}

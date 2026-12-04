@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Inventory AI dashboard</title>
+<style>html,body{margin:0;height:100%;background:#07241d}#host,#host iframe{width:100%;height:100%;border:0;display:block}</style></head>
+<body><div id="host"></div>
+<script>
+/* Connects the dashboard page to Python through Streamlit. It speaks Streamlit's component protocol directly, so no build tools are needed.
+   The dashboard page asks for google.colab.kernel.invokeFunction (it was written for Colab); this file provides that function. */
+var post=function(type,data){window.parent.postMessage(Object.assign({isStreamlitMessage:true,type:type},data||{}),"*")};
+var pid=null,rid=0,pend={},busy=Promise.resolve();
+function frameH(){var h=0;try{h=window.parent.innerHeight}catch(e){}post("streamlit:setFrameHeight",{height:Math.max(720,(h||900)-96)})}
+window.google={colab:{kernel:{invokeFunction:function(name,args,kw){
+  var run=function(){return new Promise(function(res,rej){
+    var id=++rid,to=setTimeout(function(){delete pend[id];rej(new Error("Python did not answer in time (the server may be busy or waking up)"))},45000);
+    pend[id]={res:function(o){clearTimeout(to);res({data:{"application/json":o}})},rej:function(e){clearTimeout(to);rej(new Error(String(e)))}};
+    post("streamlit:setComponentValue",{value:{id:id,pid:pid,name:name,payload:args[0]},dataType:"json"})})};
+  var p=busy.then(run,run);busy=p.catch(function(){});return p}}}};
+window.addEventListener("message",function(ev){var d=ev.data;if(!d||d.type!=="streamlit:render")return;var a=d.args||{};
+  if(a.page&&a.page_id!==pid){pid=a.page_id;rid=0;pend={};busy=Promise.resolve();var h=document.getElementById("host");h.innerHTML="";
+    var f=document.createElement("iframe");f.title="Inventory AI dashboard";f.srcdoc=a.page;h.appendChild(f)}
+  if(a.resp&&a.resp.id&&pend[a.resp.id]){var p=pend[a.resp.id];delete pend[a.resp.id];if(a.resp.error)p.rej(a.resp.error);else p.res(a.resp.result)}
+  frameH()});
+post("streamlit:componentReady",{apiVersion:1});frameH();window.addEventListener("resize",frameH);
+</script></body></html>

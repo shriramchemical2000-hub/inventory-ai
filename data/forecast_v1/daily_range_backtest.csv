@@ -1,0 +1,4 @@
+kind,target_exceed,realized,days,supported
+daily high estimate,0.1,0.09884462151394423,125500,True
+daily low estimate (10% point),0.1,0.10044621513944223,125500,True
+daily high estimate,0.05,0.05151394422310757,125500,True
